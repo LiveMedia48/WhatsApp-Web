@@ -39,7 +39,5 @@ esac
 
 echo
 echo "Installation complete."
-echo "Run: $BIN_DIR/whatsapp-connect connect"
-if ! command -v whatsapp-connect >/dev/null 2>&1; then
-  echo "If command is not found, open a new terminal or add $BIN_DIR to PATH."
-fi
+echo "Starting WhatsApp Web. Scan the QR shown in this terminal."
+exec "$BIN_DIR/whatsapp-connect" connect
