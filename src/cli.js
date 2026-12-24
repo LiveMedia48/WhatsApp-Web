@@ -38,14 +38,14 @@ if (command === "help" || command === "--help" || command === "-h") {
 }
 
 if (command === "status") {
-  const authDir = path.join(DATA_DIR, "session");
+  const authDir = path.join(DATA_DIR, "session-terminal");
   if (fs.existsSync(authDir)) console.log("A local WhatsApp Web session folder exists. Run 'whatsapp-connect connect' to verify/reconnect.");
   else console.log("No saved session found. Run 'whatsapp-connect connect' to link this device.");
   process.exit(0);
 }
 
 if (command === "logout") {
-  const authDir = path.join(DATA_DIR, "session");
+  const authDir = path.join(DATA_DIR, "session-terminal");
   if (!fs.existsSync(authDir)) {
     console.log("No saved session to remove.");
     process.exit(0);
