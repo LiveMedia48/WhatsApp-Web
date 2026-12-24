@@ -27,9 +27,11 @@ On your phone open WhatsApp > Settings (or Menu) > Linked devices > Link a devic
 
 ## Requirements
 
-- Linux/macOS-like shell, Git, Node.js 18+, npm, internet access.
-- Chromium/Puppeteer runtime libraries. Some minimal distributions may require installing OS libraries for Chromium.
-- Termux support is not guaranteed; Chromium/Puppeteer availability depends on the device and build.
+- A Bash-based Linux terminal and internet access.
+- The installer attempts to install Git and Node.js/npm through apt, dnf, pacman, zypper, apk, or Termux `pkg`; it may request administrator permission.
+- Node.js 18 or newer is required.
+- Puppeteer/Chromium runtime support depends on the distribution. Some minimal Linux installations may need additional system libraries.
+- Termux support is experimental and is not guaranteed because Chromium/Puppeteer availability depends on the device and build.
 
 ## Security and limitations
 
