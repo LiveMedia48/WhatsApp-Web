@@ -5,10 +5,35 @@ REPO_URL="https://github.com/LiveMedia48/WhatsApp-Web.git"
 INSTALL_DIR="${HOME}/.local/share/whatsapp-web-terminal"
 BIN_DIR="${HOME}/.local/bin"
 
-need() { command -v "$1" >/dev/null 2>&1 || { echo "Missing required command: $1"; exit 1; }; }
-need git
-need node
-need npm
+have_sudo() { command -v sudo >/dev/null 2>&1; }
+as_root() {
+  if [ "$(id -u)" -eq 0 ]; then "$@"
+  elif have_sudo; then sudo "$@"
+  else echo "Install prerequisites as root: $*" >&2; exit 1
+  fi
+}
+install_prerequisites() {
+  if command -v git >/dev/null 2>&1 && command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then return; fi
+  echo "Installing Git and Node.js prerequisites..."
+  if command -v apt-get >/dev/null 2>&1; then
+    as_root apt-get update
+    as_root apt-get install -y git nodejs npm
+  elif command -v dnf >/dev/null 2>&1; then
+    as_root dnf install -y git nodejs npm
+  elif command -v pacman >/dev/null 2>&1; then
+    as_root pacman -Sy --needed --noconfirm git nodejs npm
+  elif command -v zypper >/dev/null 2>&1; then
+    as_root zypper --non-interactive install git nodejs npm
+  elif command -v apk >/dev/null 2>&1; then
+    as_root apk add git nodejs npm
+  elif command -v pkg >/dev/null 2>&1; then
+    pkg install -y git nodejs-lts
+  else
+    echo "Unsupported package manager. Install Git and Node.js 18+ with npm, then rerun." >&2
+    exit 1
+  fi
+}
+install_prerequisites
 
 NODE_MAJOR="$(node -p 'Number(process.versions.node.split(".")[0])')"
 if [ "$NODE_MAJOR" -lt 18 ]; then
