@@ -2,15 +2,15 @@
 
 A terminal launcher for WhatsApp Web device linking. It displays the pairing QR in the terminal and stores the browser authentication session locally so subsequent launches can reuse it.
 
-## One-command install (Linux)
+## One-command install and connect (Linux)
 
-Review the installer before running it. Then:
+Review the installer before running it. This single command downloads and runs the installer; after installation it immediately starts WhatsApp Web and displays the QR:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LiveMedia48/WhatsApp-Web/main/install.sh -o install-whatsapp-connect.sh && bash install-whatsapp-connect.sh
 ```
 
-Start linking:
+After the first installation, reconnect at any time with:
 
 ```bash
 whatsapp-connect connect
